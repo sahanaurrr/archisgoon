@@ -1,0 +1,186 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>A question for Archie 🧸</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #e0f2fe, #bfdbfe);
+      min-height: 100vh;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px 15px;
+      margin: 0;
+    }
+
+    h1 {
+      color: #4275b5;
+      font-size: 28px;
+    }
+
+    .hearts {
+      font-size: 28px;
+      animation: float 2s ease-in-out infinite;
+    }
+
+    .photo-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin: 30px auto;
+    }
+
+    .bear {
+      font-size: 55px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .polaroid {
+      background: white;
+      padding: 12px;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px #93b5df;
+      transform: rotate(-4deg);
+      width: 220px;
+      max-width: 50%;
+    }
+
+    .polaroid img {
+      width: 100%;
+      border-radius: 5px;
+    }
+
+    .polaroid p {
+      color: #4275b5;
+      font-weight: bold;
+      margin: 12px 0 5px;
+    }
+
+    button {
+      padding: 15px 25px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      margin: 10px;
+      font-size: 20px;
+      max-width: 90%;
+    }
+
+    #yes {
+      background-color: #6495ed;
+      color: white;
+      transition: 0.3s;
+      box-shadow: 0 4px 12px #93b5df;
+    }
+
+    #no {
+      background-color: white;
+      color: #4275b5;
+    }
+
+    #decline {
+      background: transparent;
+      color: #56789c;
+      font-size: 14px;
+    }
+
+    #message {
+      color: #4275b5;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hearts">🩵 🤍 💙 🤍 🩵</div>
+
+  <h1 id="question">
+    Yo archie ur so fine.. u wanna be mine?? 🥺 👉👈
+  </h1>
+
+  <div class="photo-container">
+
+    <span class="bear">🧸</span>
+
+    <div class="polaroid">
+      <img src="us.jpg" alt="Us together">
+      <p>me + you ♡</p>
+    </div>
+
+    <span class="bear">🧸</span>
+
+  </div>
+
+  <button id="yes" onclick="sayYes()">Yes 💙</button>
+  <button id="no" onclick="growYes()">No</button>
+
+  <p id="message"></p>
+
+  <button id="decline" onclick="sayNo()">No, thanks</button>
+
+  <script>
+    let size = 20;
+    let clicks = 0;
+
+    const messages = [
+      "gng what",
+      "ayo",
+      "wrong button???",
+      "ugh go eff urself"
+    ];
+
+    function growYes() {
+      size = Math.min(size + 15, 80);
+
+      document.getElementById("yes")
+        .style.fontSize = size + "px";
+
+      document.getElementById("message")
+        .innerText = messages[
+          Math.min(clicks, messages.length - 1)
+        ];
+
+      clicks++;
+    }
+
+    function finish(message) {
+      document.getElementById("question")
+        .innerText = message;
+
+      document.getElementById("yes").style.display = "none";
+      document.getElementById("no").style.display = "none";
+      document.getElementById("decline").style.display = "none";
+      document.getElementById("message").innerText = "";
+    }
+
+    function sayYes() {
+      finish("Ur mine now twih 💙💙💙");
+      document.querySelector(".hearts")
+        .innerText = "💙 🧸 🩵 🧸 💙";
+    }
+
+    function sayNo() {
+      finish("ight cuh");
+    }
+  </script>
+
+</body>
+</html>
+
